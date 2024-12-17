@@ -1,0 +1,26 @@
+interfaces {
+{%- for interface in device.interfaces.all() -%}
+    {%- if interface.ip_addresses.all() %}
+    {{ interface.name.split('.')[0].split(':')[0] }} {
+        unit 0 {
+            family inet {
+                {%- for ip in interface.ip_addresses.all() %}
+                address {{ ip }};
+                {%- endfor %}
+            }
+        }
+    }
+    {%- endif %}
+{%- endfor %}
+}
+protocols {
+    ospf {
+        area 0.0.0.10 {
+            {%- for interface in device.interfaces.all() %}
+                {%- if interface.ip_addresses.all() %}
+                interface {{interface.name.split('.')[0].split(':')[0]}};
+                {%- endif %}
+            {%- endfor %}
+        }
+    }
+}
