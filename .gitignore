@@ -1,0 +1,66 @@
+# === JetBrains IDEs (PyCharm, IntelliJ, WebStorm, etc.) ===
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+target/
+
+# === VS Code ===
+.vscode/
+.history/
+*.code-workspace
+
+# === Eclipse ===
+.project
+.classpath
+.settings/
+bin/
+
+# === Sublime Text ===
+*.sublime-workspace
+*.sublime-project
+
+# === NetBeans ===
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# === Arquivos temporários / sistema ===
+*.log
+*.tmp
+*.swp
+*.DS_Store
+ehthumbs.db
+Icon?
+Thumbs.db
+
+# === Python caches ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# === Node.js (se usar em algum frontend) ===
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# === Docker volumes locais (opcional) ===
+docker-volume/
+*.tar
+
+# === Arquivos de merge temporários do Git ===
+*.orig
+*.rej
+
+# === Backup do editor ===
+*~
+*.bak
