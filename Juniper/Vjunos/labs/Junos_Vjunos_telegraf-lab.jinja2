@@ -39,7 +39,7 @@ interfaces {
 {%- for interface in device.interfaces.all() -%}
     {%- set name = interface.name.split('.')[0].split(':')[0] -%}
     {%- set ip_list = interface.ip_addresses.all() -%}
-    {%- if ip_list | length >= 1 -%}
+    {% if ip_list | length >= 1 %}
     {{ name }} {
         unit 0 {
             family inet {
@@ -57,6 +57,13 @@ interfaces {
     }
     {%- endif %}
 {%- endfor %}
+    ge-0/0/9 {
+        unit 0 {
+            family inet {
+                address {{ lab[device.name].ipv4 }}/24;
+            }
+        }
+    }
 }
 forwarding-options {                    
     sampling {                          
